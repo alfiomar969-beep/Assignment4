@@ -1,0 +1,44 @@
+erDiagram
+    MUSICIAN {
+        int MusicianID PK
+        varchar Name
+        varchar Street
+        varchar City
+        varchar Phone
+    }
+
+    INSTRUMENT {
+        varchar InstrumentName PK
+        varchar MusicalKey
+    }
+
+    ALBUM {
+        int AlbumID PK
+        varchar Title UK
+        date CopyrightDate
+        int ProducerID FK
+    }
+
+    SONG {
+        int SongID PK
+        varchar Title UK
+        varchar Author
+        int AlbumID FK
+    }
+
+    MUSICIAN_INSTRUMENT {
+        int MusicianID PK,FK
+        varchar InstrumentName PK,FK
+    }
+
+    SONG_PERFORMANCE {
+        int SongID PK,FK
+        int MusicianID PK,FK
+    }
+
+    MUSICIAN ||--o{ ALBUM : produces
+    MUSICIAN ||--o{ MUSICIAN_INSTRUMENT : plays
+    INSTRUMENT ||--o{ MUSICIAN_INSTRUMENT : is_played_by
+    ALBUM ||--|{ SONG : contains
+    SONG ||--o{ SONG_PERFORMANCE : performed_by
+    MUSICIAN ||--o{ SONG_PERFORMANCE : performs
